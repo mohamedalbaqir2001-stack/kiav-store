@@ -35,9 +35,9 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #kiavAiChatRoot { position: fixed; bottom: 20px; left: 20px; z-index: 9998; font-family: inherit; }
-    #kiavAiToggle { width: 56px; height: 56px; border-radius: 50%; border: none; background: linear-gradient(135deg, #f472b6, #ec4899); color: #fff; box-shadow: 0 8px 24px rgba(236,72,153,.35); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; transition: transform .2s; }
-    #kiavAiToggle:hover { transform: scale(1.07); }
+    #kiavAiChatRoot { position: fixed; bottom: 20px; right: 20px; z-index: 9998; font-family: inherit; display: flex; flex-direction: column; align-items: flex-end; }
+    #kiavAiToggle { width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; box-shadow: 0 10px 28px rgba(219,39,119,.38); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s, box-shadow .2s; }
+    #kiavAiToggle:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 14px 32px rgba(219,39,119,.48); }
     #kiavAiBox { display: none; width: 330px; max-width: calc(100vw - 32px); height: 430px; background: #fff; color: #1f2937; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.18); overflow: hidden; flex-direction: column; margin-bottom: 12px; border: 1px solid rgba(236,72,153,.2); }
     html.dark #kiavAiBox, body.dark #kiavAiBox { background: #18181b; color: #f4f4f5; border-color: rgba(244,114,182,.25); }
     #kiavAiBox.open { display: flex; }
@@ -82,7 +82,12 @@
         <button type="submit">${t.send}</button>
       </form>
     </div>
-    <button id="kiavAiToggle" type="button" aria-label="${t.title}">💬</button>
+    <button id="kiavAiToggle" type="button" aria-label="${t.title}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <path d="M12 8v4M10 10h4" stroke-width="2"/>
+      </svg>
+    </button>
   `;
   document.body.appendChild(root);
 
