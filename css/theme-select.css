@@ -1,0 +1,132 @@
+.theme-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.theme-select { display: block; position: relative; min-width: 0; }
+.theme-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: .55rem .8rem;
+  border: 1px solid #e8bfd2;
+  border-radius: .8rem;
+  background: #fff7fb;
+  color: #57263b;
+  text-align: start;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-select-trigger::after {
+  content: '';
+  width: .55rem;
+  height: .55rem;
+  flex: 0 0 auto;
+  border-inline-end: 2px solid #b83270;
+  border-bottom: 2px solid #b83270;
+  transform: rotate(45deg);
+  margin: -.25rem .15rem 0;
+}
+.theme-select-trigger[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .25rem; }
+.theme-select-trigger:focus-visible, .theme-select-trigger[aria-expanded="true"] {
+  outline: 2px solid #c2186a;
+  outline-offset: 2px;
+}
+.theme-select-trigger:disabled { opacity: .55; cursor: not-allowed; }
+.theme-select-menu {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: .3rem;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d46b9b #fce8f1;
+  border: 1px solid #e8bfd2;
+  border-radius: .9rem;
+  background: #fffafd;
+  color: #57263b;
+  box-shadow: 0 10px 28px #6e28532b;
+}
+.theme-select-menu::-webkit-scrollbar { width: 8px; }
+.theme-select-menu::-webkit-scrollbar-track { background: #fce8f1; border-radius: 8px; }
+.theme-select-menu::-webkit-scrollbar-thumb { background: #d46b9b; border: 2px solid #fce8f1; border-radius: 8px; }
+.theme-select-option {
+  padding: .55rem .7rem;
+  border-radius: .55rem;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.theme-select-option[aria-selected="true"] { color: #9e1556; background: #fce2ef; font-weight: 800; }
+.theme-select-option.is-active, .theme-select-option:hover { background: #f9d6e7; color: #8f174e; }
+.theme-select-option[aria-disabled="true"] { opacity: .5; cursor: default; }
+#catsDropdownMenu {
+  right: auto !important;
+  transform-origin: top center;
+  transform: translateY(0) scale(1) !important;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s;
+  margin-top: 0 !important;
+  width: min(15rem, calc(100vw - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fffafd;
+  border-color: #e8bfd2;
+}
+#catsDropdownMenu, #catsDropdownMenu:not(.hidden) { display: block !important; }
+#catsDropdownMenu.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-7px) scale(.97) !important;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s .18s;
+}
+#catsDropdownMenu [data-menu-cat] {
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+#catsDropdownMenu [data-menu-cat]:hover, #catsDropdownMenu [data-menu-cat]:focus-visible {
+  transform: translateX(-3px);
+}
+.category-menu-copy { display: grid; text-align: start; }
+@media (prefers-reduced-motion: reduce) {
+  #catsDropdownMenu, #catsDropdownMenu.hidden, #catsDropdownMenu [data-menu-cat] { transition: none; }
+}
+#catsDropdownMenu .category-menu-exit {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .55rem;
+  border-top: 1px solid #efd5e1;
+  border-radius: .5rem;
+  color: #922453;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+#catsDropdownMenu .category-menu-exit:hover { background: #fce2ef; }
+#catsDropdownMenu, .review-dialog, .journey-dialog, .account-dashboard {
+  scrollbar-width: thin;
+  scrollbar-color: #d46b9b #fce8f1;
+}
+:is(#catsDropdownMenu, .review-dialog, .journey-dialog, .account-dashboard)::-webkit-scrollbar { width: 8px; }
+:is(#catsDropdownMenu, .review-dialog, .journey-dialog, .account-dashboard)::-webkit-scrollbar-track { background: #fce8f1; }
+:is(#catsDropdownMenu, .review-dialog, .journey-dialog, .account-dashboard)::-webkit-scrollbar-thumb {
+  background: #d46b9b;
+  border: 2px solid #fce8f1;
+  border-radius: 8px;
+}

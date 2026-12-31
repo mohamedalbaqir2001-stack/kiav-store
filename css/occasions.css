@@ -1,0 +1,534 @@
+/* Special Occasions Section & Dynamic Per-Occasion Themes */
+
+.occasions-section {
+  --occ-card-bg: rgba(255, 255, 255, 0.86);
+  --occ-chip-bg: #fff3f8;
+  --occ-border: #f3c4d9;
+  --occ-ink: #57263b;
+  --occ-muted: #7a4b61;
+  --occ-accent: #c2186a;
+  --occ-accent-soft: rgba(255, 230, 241, 0.92);
+  --occ-btn: linear-gradient(135deg, #ff5ca2 0%, #c81267 100%);
+  --occ-bg-image: url('../assets/occasions-bg/default.webp');
+  --occ-scrim: linear-gradient(135deg, rgba(255, 248, 252, 0.72), rgba(255, 240, 248, 0.58));
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--occ-border);
+  background-image: var(--occ-scrim), var(--occ-bg-image);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 28px -12px rgba(165, 11, 83, 0.14);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+html[data-theme="dark"] .occasions-section {
+  --occ-card-bg: rgba(34, 18, 28, 0.82);
+  --occ-ink: #ffeef6;
+  --occ-muted: #e6bfd2;
+  --occ-accent-soft: rgba(74, 24, 50, 0.88);
+  --occ-scrim: linear-gradient(135deg, rgba(22, 10, 18, 0.78), rgba(32, 14, 26, 0.68));
+}
+
+html[data-occasion="default"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/default.webp'); }
+html[data-occasion="valentine"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/valentine.webp'); }
+html[data-occasion="mothers"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/mothers.webp'); }
+html[data-occasion="fathers"] .occasions-section {
+  --occ-bg-image: url('../assets/occasions-bg/fathers.webp');
+  --occ-scrim: linear-gradient(135deg, rgba(12, 24, 48, 0.68), rgba(18, 34, 66, 0.56));
+}
+html[data-occasion="fathers"] .occasions-title { color: #ffffff; }
+html[data-occasion="fathers"] .occasions-eyebrow {
+  background: rgba(212, 175, 55, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+}
+html[data-occasion="wife"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/wife.webp'); }
+html[data-occasion="sister"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/sister.webp'); }
+html[data-occasion="brother"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/brother.webp'); }
+html[data-occasion="friend"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/friend.webp'); }
+html[data-occasion="birthday"] .occasions-section { --occ-bg-image: url('../assets/occasions-bg/birthday.webp'); }
+
+.occasions-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.occasions-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--occ-accent);
+  background: var(--occ-accent-soft);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.25rem;
+}
+
+.occasions-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 900;
+  color: var(--occ-accent);
+  line-height: 1.3;
+}
+
+.occasions-reset {
+  border: 1px solid var(--occ-border);
+  background: var(--occ-card-bg);
+  color: var(--occ-accent);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.occasions-reset:hover {
+  transform: translateY(-1px);
+  background: var(--occ-accent-soft);
+}
+
+.occasions-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.occasion-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.65rem 0.5rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--occ-border);
+  background: var(--occ-card-bg);
+  color: var(--occ-ink);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.occasion-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--occ-accent);
+  box-shadow: 0 8px 18px -10px rgba(80, 20, 45, 0.25);
+}
+
+.occasion-pill.is-active {
+  background: var(--occ-btn);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px -6px rgba(80, 20, 45, 0.35);
+}
+
+.occasion-pill-img {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(80, 20, 45, 0.14));
+  transition: transform 0.2s ease;
+}
+
+.occasion-pill:hover .occasion-pill-img {
+  transform: scale(1.08);
+}
+
+.occasion-banner-img {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
+  display: block;
+}
+
+.occasion-pill-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.occasion-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--occ-border);
+  background: var(--occ-card-bg);
+  padding: 0.95rem 1.15rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.occasion-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.occasion-banner-icon {
+  width: 3.1rem;
+  height: 3.1rem;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  background: var(--occ-accent-soft);
+  border: 1px solid var(--occ-border);
+}
+
+.occasion-banner-copy h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--occ-accent);
+}
+
+.occasion-banner-copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--occ-muted);
+  line-height: 1.5;
+}
+
+.occasion-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.occasion-cta-primary,
+.occasion-cta-secondary {
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.occasion-cta-primary {
+  border: 0;
+  background: var(--occ-btn);
+  color: #ffffff;
+  box-shadow: 0 6px 14px -6px rgba(80, 20, 45, 0.35);
+}
+
+.occasion-cta-secondary {
+  border: 1px solid var(--occ-border);
+  background: var(--occ-accent-soft);
+  color: var(--occ-accent);
+}
+
+.occasion-cta-primary:hover,
+.occasion-cta-secondary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+/* ============================================================================
+   Per-Occasion Global Themes (light mode)
+   ============================================================================ */
+
+html[data-occasion] body,
+html[data-occasion] .topbar-gradient,
+html[data-occasion] .btn-pink,
+html[data-occasion] .btn-magenta,
+html[data-occasion] .store-footer {
+  transition: background 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+/* 1. Valentine / Lovers */
+html[data-occasion="valentine"] {
+  --occ-topbar: linear-gradient(90deg, #e11d48 0%, #be123c 50%, #e11d48 100%);
+  --occ-btn-a: #e11d48;
+  --occ-btn-b: #9f1239;
+  --occ-bg: #fff1f3;
+  --occ-glow-1: rgba(244, 63, 94, 0.24);
+  --occ-glow-2: rgba(251, 113, 133, 0.22);
+  --occ-accent: #be123c;
+  --occ-soft: #ffe4e8;
+  --occ-border: #fecdd3;
+}
+
+/* 2. Mother's Day */
+html[data-occasion="mothers"] {
+  --occ-topbar: linear-gradient(90deg, #a855f7 0%, #7e22ce 50%, #c084fc 100%);
+  --occ-btn-a: #9333ea;
+  --occ-btn-b: #6b21a8;
+  --occ-bg: #faf5ff;
+  --occ-glow-1: rgba(192, 132, 252, 0.28);
+  --occ-glow-2: rgba(249, 168, 212, 0.24);
+  --occ-accent: #7e22ce;
+  --occ-soft: #f3e8ff;
+  --occ-border: #e9d5ff;
+}
+
+/* 3. Father's Day */
+html[data-occasion="fathers"] {
+  --occ-topbar: linear-gradient(90deg, #1e3a5f 0%, #0f172a 50%, #1e40af 100%);
+  --occ-btn-a: #1d4ed8;
+  --occ-btn-b: #1e3a5f;
+  --occ-bg: #f1f5f9;
+  --occ-glow-1: rgba(59, 130, 246, 0.16);
+  --occ-glow-2: rgba(245, 158, 11, 0.16);
+  --occ-accent: #1e3a8a;
+  --occ-soft: #dbeafe;
+  --occ-border: #bfdbfe;
+}
+
+/* 4. Wife / Partner */
+html[data-occasion="wife"] {
+  --occ-topbar: linear-gradient(90deg, #be185d 0%, #b45309 50%, #be185d 100%);
+  --occ-btn-a: #db2777;
+  --occ-btn-b: #9d174d;
+  --occ-bg: #fff7f4;
+  --occ-glow-1: rgba(244, 114, 182, 0.24);
+  --occ-glow-2: rgba(251, 191, 36, 0.22);
+  --occ-accent: #9d174d;
+  --occ-soft: #fde8ef;
+  --occ-border: #f5cbd8;
+}
+
+/* 5. Sister */
+html[data-occasion="sister"] {
+  --occ-topbar: linear-gradient(90deg, #fb7185 0%, #f43f5e 50%, #fb923c 100%);
+  --occ-btn-a: #f43f5e;
+  --occ-btn-b: #e11d48;
+  --occ-bg: #fff5f5;
+  --occ-glow-1: rgba(251, 113, 133, 0.25);
+  --occ-glow-2: rgba(253, 186, 116, 0.25);
+  --occ-accent: #be123c;
+  --occ-soft: #ffe4e6;
+  --occ-border: #fecdd3;
+}
+
+/* 6. Brother */
+html[data-occasion="brother"] {
+  --occ-topbar: linear-gradient(90deg, #0284c7 0%, #0369a1 50%, #0ea5e9 100%);
+  --occ-btn-a: #0284c7;
+  --occ-btn-b: #075985;
+  --occ-bg: #f0f9ff;
+  --occ-glow-1: rgba(56, 189, 248, 0.22);
+  --occ-glow-2: rgba(148, 163, 184, 0.2);
+  --occ-accent: #0369a1;
+  --occ-soft: #e0f2fe;
+  --occ-border: #bae6fd;
+}
+
+/* 7. Friend */
+html[data-occasion="friend"] {
+  --occ-topbar: linear-gradient(90deg, #0d9488 0%, #0f766e 50%, #14b8a6 100%);
+  --occ-btn-a: #0d9488;
+  --occ-btn-b: #115e59;
+  --occ-bg: #f0fdfa;
+  --occ-glow-1: rgba(45, 212, 191, 0.22);
+  --occ-glow-2: rgba(251, 146, 60, 0.16);
+  --occ-accent: #0f766e;
+  --occ-soft: #ccfbf1;
+  --occ-border: #99f6e4;
+}
+
+/* 8. Birthday */
+html[data-occasion="birthday"] {
+  --occ-topbar: linear-gradient(90deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+  --occ-btn-a: #f97316;
+  --occ-btn-b: #db2777;
+  --occ-bg: #fff8f1;
+  --occ-glow-1: rgba(251, 146, 60, 0.24);
+  --occ-glow-2: rgba(167, 139, 250, 0.24);
+  --occ-accent: #c2410c;
+  --occ-soft: #ffedd5;
+  --occ-border: #fed7aa;
+}
+
+/* Apply active occasion palette across storefront chrome (light mode) */
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) body {
+  background-color: var(--occ-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--occ-glow-1) 0%, transparent 36%),
+    radial-gradient(circle at 88% 8%, var(--occ-glow-2) 0%, transparent 34%),
+    radial-gradient(circle at 80% 80%, var(--occ-glow-1) 0%, transparent 38%);
+}
+
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .topbar-gradient {
+  background: var(--occ-topbar);
+}
+
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .btn-pink,
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .btn-magenta {
+  background: linear-gradient(135deg, var(--occ-btn-a) 0%, var(--occ-btn-b) 100%);
+}
+
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .nav-link.active {
+  background: linear-gradient(135deg, var(--occ-btn-a) 0%, var(--occ-btn-b) 100%) !important;
+  color: #ffffff !important;
+}
+
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .occasions-section {
+  --occ-chip-bg: var(--occ-soft);
+  --occ-border: var(--occ-border);
+  --occ-accent: var(--occ-accent);
+  --occ-accent-soft: var(--occ-soft);
+  --occ-btn: linear-gradient(135deg, var(--occ-btn-a) 0%, var(--occ-btn-b) 100%);
+}
+
+html[data-occasion]:not([data-occasion="default"]):not([data-theme="dark"]) .store-footer {
+  --sf-brand: var(--occ-accent);
+  --sf-line: var(--occ-border);
+  background: linear-gradient(165deg, var(--occ-bg), var(--occ-soft));
+}
+
+/* Dark mode harmony */
+html[data-theme="dark"] .occasions-section {
+  --occ-card-bg: #2b1d2b;
+  --occ-chip-bg: #352234;
+  --occ-border: #573449;
+  --occ-ink: #f5dce9;
+  --occ-muted: #d5acc2;
+  --occ-accent: #ff9bc9;
+  --occ-accent-soft: #43283d;
+}
+
+html[data-theme="dark"][data-occasion]:not([data-occasion="default"]) .occasions-section {
+  --occ-accent: var(--occ-btn-a);
+  --occ-btn: linear-gradient(135deg, var(--occ-btn-a) 0%, var(--occ-btn-b) 100%);
+}
+
+@media (max-width: 640px) {
+  .occasions-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .occasion-pill {
+    padding: 0.5rem 0.35rem;
+    border-radius: 14px;
+  }
+  .occasion-pill-label {
+    font-size: 0.72rem;
+  }
+  .occasion-banner-actions {
+    width: 100%;
+  }
+  .occasion-cta-primary,
+  .occasion-cta-secondary {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occasions-section,
+  .occasion-pill,
+  .occasion-banner,
+  html[data-occasion] body,
+  html[data-occasion] .topbar-gradient,
+  html[data-occasion] .btn-pink,
+  html[data-occasion] .btn-magenta {
+    transition: none;
+  }
+}
+
+/* Full-Page Theme Color Synchronization per Occasion */
+html[data-occasion="valentine"]:not([data-theme="dark"]) body {
+  background-color: #fff2f4 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(255, 160, 178, 0.42) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(244, 63, 94, 0.16) 0%, transparent 34%) !important;
+}
+html[data-occasion="valentine"] .topbar-gradient,
+html[data-occasion="valentine"] .btn-pink,
+html[data-occasion="valentine"] .btn-magenta {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%) !important;
+}
+
+html[data-occasion="mothers"]:not([data-theme="dark"]) body {
+  background-color: #f8f3ff !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(216, 180, 254, 0.42) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 34%) !important;
+}
+html[data-occasion="mothers"] .topbar-gradient,
+html[data-occasion="mothers"] .btn-pink,
+html[data-occasion="mothers"] .btn-magenta {
+  background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%) !important;
+}
+
+html[data-occasion="fathers"]:not([data-theme="dark"]) body {
+  background-color: #f1f5f9 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(148, 163, 184, 0.35) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(30, 58, 138, 0.14) 0%, transparent 34%) !important;
+}
+html[data-occasion="fathers"] .topbar-gradient,
+html[data-occasion="fathers"] .btn-pink,
+html[data-occasion="fathers"] .btn-magenta {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%) !important;
+}
+
+html[data-occasion="wife"]:not([data-theme="dark"]) body {
+  background-color: #fff6f7 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(251, 207, 232, 0.42) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.16) 0%, transparent 34%) !important;
+}
+html[data-occasion="wife"] .topbar-gradient,
+html[data-occasion="wife"] .btn-pink,
+html[data-occasion="wife"] .btn-magenta {
+  background: linear-gradient(135deg, #ec4899 0%, #b45309 100%) !important;
+}
+
+html[data-occasion="sister"]:not([data-theme="dark"]) body {
+  background-color: #fff1f6 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(249, 168, 212, 0.45) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(244, 114, 182, 0.25) 0%, transparent 34%) !important;
+}
+html[data-occasion="sister"] .topbar-gradient,
+html[data-occasion="sister"] .btn-pink,
+html[data-occasion="sister"] .btn-magenta {
+  background: linear-gradient(135deg, #f472b6 0%, #db2777 100%) !important;
+}
+
+html[data-occasion="brother"]:not([data-theme="dark"]) body {
+  background-color: #f0f9ff !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(125, 211, 252, 0.42) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.18) 0%, transparent 34%) !important;
+}
+html[data-occasion="brother"] .topbar-gradient,
+html[data-occasion="brother"] .btn-pink,
+html[data-occasion="brother"] .btn-magenta {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%) !important;
+}
+
+html[data-occasion="friend"]:not([data-theme="dark"]) body {
+  background-color: #f0fdf7 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(110, 231, 183, 0.38) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(251, 146, 60, 0.16) 0%, transparent 34%) !important;
+}
+html[data-occasion="friend"] .topbar-gradient,
+html[data-occasion="friend"] .btn-pink,
+html[data-occasion="friend"] .btn-magenta {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
+}
+
+html[data-occasion="birthday"]:not([data-theme="dark"]) body {
+  background-color: #fff8f1 !important;
+  background-image: radial-gradient(circle at 12% 18%, rgba(253, 186, 116, 0.38) 0%, transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(244, 114, 182, 0.25) 0%, transparent 34%) !important;
+}
+html[data-occasion="birthday"] .topbar-gradient,
+html[data-occasion="birthday"] .btn-pink,
+html[data-occasion="birthday"] .btn-magenta {
+  background: linear-gradient(135deg, #f59e0b 0%, #db2777 100%) !important;
+}

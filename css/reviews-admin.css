@@ -1,0 +1,170 @@
+.admin-review-list { display: grid; gap: .95rem; }
+.admin-review-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.admin-review-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(105, 38, 76, .13); }
+.admin-review-card h2 { color: var(--berry); font-size: 1.08rem; font-weight: 800; margin-bottom: .2rem; }
+.admin-review-card p { margin: .35rem 0; overflow-wrap: anywhere; line-height: 1.75; }
+.admin-review-card .review-card-actions,
+.admin-review-editor .actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin-review-editor {
+  width: min(94vw, 36rem);
+  max-height: 88vh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 1.5rem 1.65rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem !important;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 22px 60px rgba(67, 38, 56, .24);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+.admin-review-editor::backdrop {
+  background: rgba(38, 18, 30, .52);
+  backdrop-filter: blur(4px);
+}
+.admin-review-editor form {
+  display: grid;
+  gap: .95rem;
+}
+.admin-review-editor .dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.admin-review-editor .dialog-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--berry);
+}
+.admin-review-editor .dialog-close {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(194, 24, 106, .24);
+  background: var(--blush);
+  color: var(--berry);
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.admin-review-editor .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .85rem;
+}
+.admin-review-editor label:not(.check) {
+  display: grid;
+  gap: .35rem;
+  font-weight: 800;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.admin-review-editor .check {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.admin-review-editor input:not([type="checkbox"]),
+.admin-review-editor select,
+.admin-review-editor textarea {
+  width: 100%;
+  padding: .68rem 1rem !important;
+  border: 1.5px solid var(--line);
+  border-radius: .9rem !important;
+  background: #fffafd;
+  color: var(--ink);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  font-size: .95rem;
+  line-height: 1.6;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.admin-review-editor input:not([type="checkbox"]):focus,
+.admin-review-editor select:focus,
+.admin-review-editor textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(230, 51, 132, .14);
+}
+.admin-review-editor select {
+  padding-inline-end: 2.4rem !important;
+  background-position: left .85rem center;
+  cursor: pointer;
+}
+.admin-review-editor input[type="date"] {
+  direction: ltr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.admin-review-editor textarea {
+  resize: vertical;
+  min-height: 6.2rem;
+}
+.admin-review-editor .actions {
+  justify-content: flex-start;
+}
+@media (max-width: 600px) {
+  .admin-review-editor {
+    padding: 1.15rem;
+    max-height: 92vh;
+  }
+  .admin-review-editor .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark mode support for reviews admin & dialog */
+body.admin-dark .admin-review-card,
+body.admin-dark .admin-review-editor {
+  background: #1f131b !important;
+  border-color: rgba(255, 126, 184, .22) !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .admin-review-editor label:not(.check),
+body.admin-dark .admin-review-editor .check {
+  color: #fce7f3 !important;
+}
+body.admin-dark .admin-review-editor .dialog-head,
+body.admin-dark .admin-review-editor .actions,
+body.admin-dark .admin-review-card .review-card-actions {
+  border-color: rgba(255, 126, 184, .18) !important;
+}
+body.admin-dark .admin-review-editor input:not([type="checkbox"]),
+body.admin-dark .admin-review-editor select,
+body.admin-dark .admin-review-editor textarea {
+  background: #2b1925 !important;
+  color: #fce7f3 !important;
+  border-color: rgba(255, 126, 184, .28) !important;
+  color-scheme: dark;
+}
+body.admin-dark .admin-review-editor .dialog-close {
+  background: #2f1a28 !important;
+  color: #ff9ece !important;
+  border-color: rgba(255, 126, 184, .3) !important;
+}

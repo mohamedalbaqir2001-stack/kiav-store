@@ -1,0 +1,446 @@
+/* Shared visual styling for the orders and catalog pages. */
+:root {
+  --panel-ink: #432638;
+  --panel-muted: #78566a;
+  --panel-berry: #a81760;
+  --panel-line: #efdce6;
+  --panel-blush: #fff0f7;
+  --panel-shadow: 0 8px 26px rgba(105, 38, 76, .09);
+}
+body > .bar, body > .admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: .9rem max(1.5rem, calc((100vw - 1400px) / 2));
+  background: rgba(255, 255, 255, .94);
+  color: var(--panel-ink);
+  border-bottom: 1px solid var(--panel-line);
+  box-shadow: 0 4px 20px #69264c0d;
+  backdrop-filter: blur(16px);
+}
+body > .bar strong, body > .admin-topbar strong {
+  font-family: Pacifico, cursive;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--panel-berry);
+  direction: ltr;
+}
+body > .bar span, body > .admin-topbar span {
+  color: var(--panel-muted);
+  font-size: .9rem;
+  font-weight: 700;
+}
+body > .bar a, body > .admin-topbar a {
+  margin-inline-start: auto;
+  padding: .45rem 1rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  background: var(--panel-blush);
+  color: var(--panel-berry);
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.admin-sidebar .admin-brand { display: none; }
+body > .layout > aside, body > .admin-sidebar {
+  padding: .9rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: var(--panel-shadow);
+}
+body > .layout > aside nav, body > .admin-sidebar nav {
+  display: grid;
+  gap: .4rem;
+  margin: 0;
+}
+body > .layout > aside nav :is(a, button), body > .admin-sidebar nav a {
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  color: var(--panel-ink);
+  font-weight: 700;
+  text-align: start;
+}
+body > .layout > aside nav :is(a, button):hover,
+body > .admin-sidebar nav a:hover,
+body > .layout > aside nav [aria-current] {
+  background: linear-gradient(110deg, #ffe0ef, #fff1f7);
+  color: var(--panel-berry);
+  border-color: #ffd0e5;
+}
+body > main > .flex, .layout .heading {
+  border: 1px solid var(--panel-line);
+  border-radius: 24px;
+  background: linear-gradient(120deg, #fff, #ffeaf3);
+  box-shadow: var(--panel-shadow);
+}
+@media (min-width: 761px) {
+  body > .layout > aside, body > .admin-sidebar { position: sticky; top: 6rem; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  body.admin-orders {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+  }
+  body.admin-orders > .admin-topbar { grid-column: 1 / -1; }
+  body.admin-orders > .admin-sidebar { margin: 1rem 0 0 0; }
+  body.admin-orders > main { width: 100%; margin: 0 !important; }
+}
+@media (max-width: 760px) {
+  body > .bar, body > .admin-topbar { padding: .65rem .85rem; gap: .5rem; }
+  body > .bar strong, body > .admin-topbar strong { font-size: 1.25rem; }
+  body > .bar span, body > .admin-topbar span { display: none; }
+  body > .layout > aside, body > .admin-sidebar { position: static; }
+  body > .layout > aside nav, body > .admin-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+  }
+  body > .layout > aside nav :is(a, button), body > .admin-sidebar nav a {
+    padding: .45rem .7rem;
+    font-size: .8rem;
+  }
+}
+
+/* === Pro Admin Enhancements & Dark Mode === */
+.admin-pro-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.admin-pill {
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 111, 176, 0.28);
+  background: #fff;
+  color: #9e0f55;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.admin-pill:hover {
+  background: #fff0f7;
+  transform: translateY(-1px);
+}
+.admin-pill.is-active {
+  background: linear-gradient(135deg, #ff6fb0 0%, #c2186a 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(194, 24, 106, 0.22);
+}
+
+.admin-quick-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.admin-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid rgba(255, 111, 176, 0.18);
+  color: #4a2335;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(194, 24, 106, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.admin-quick-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(194, 24, 106, 0.12);
+}
+
+.admin-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 0.35rem;
+  transition: background 0.2s ease;
+}
+.admin-wa-btn:hover {
+  background: #d1fae5;
+}
+
+body.admin-dark {
+  background-color: #140c12 !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .bg-white,
+body.admin-dark .admin-quick-card,
+body.admin-dark .admin-pill {
+  background-color: #1f131b !important;
+  border-color: rgba(255, 126, 184, 0.18) !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .admin-pill.is-active {
+  background: linear-gradient(135deg, #ff6fb0 0%, #c2186a 100%) !important;
+  color: #fff !important;
+}
+body.admin-dark thead.bg-blush-50 {
+  background-color: #2a1824 !important;
+}
+body.admin-dark input,
+body.admin-dark select {
+  background-color: #261621 !important;
+  color: #fce7f3 !important;
+  border-color: rgba(255, 126, 184, 0.25) !important;
+}
+body.admin-dark .order-meta-sub,
+body.admin-dark .order-items-list {
+  color: #e9b8cf !important;
+}
+
+/* === Complete Admin Dark Mode Polish === */
+body.admin-dark .admin-sidebar {
+  background: #1a0f16 !important;
+  border-color: rgba(255, 126, 184, 0.16) !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .admin-sidebar a {
+  color: #f5c2da !important;
+}
+body.admin-dark .admin-sidebar a:hover,
+body.admin-dark .admin-sidebar a[aria-current="page"] {
+  background: rgba(255, 111, 176, 0.18) !important;
+  color: #fff !important;
+}
+body.admin-dark .admin-topbar {
+  background: linear-gradient(90deg, #4a1833 0%, #6b1d47 50%, #4a1833 100%) !important;
+}
+body.admin-dark h1,
+body.admin-dark h2,
+body.admin-dark h3,
+body.admin-dark .text-\[\#c2186a\] {
+  color: #ff8ec4 !important;
+}
+body.admin-dark .text-\[\#9e0f55\],
+body.admin-dark .text-\[\#7a4b61\] {
+  color: #e2a9c4 !important;
+}
+body.admin-dark table,
+body.admin-dark th,
+body.admin-dark td {
+  color: #fce7f3 !important;
+  border-color: rgba(255, 126, 184, 0.14) !important;
+}
+body.admin-dark tbody tr:hover {
+  background-color: rgba(255, 111, 176, 0.08) !important;
+}
+body.admin-dark .bg-blush-200 {
+  background-color: #361c2c !important;
+  color: #ff9ece !important;
+}
+body.admin-dark .border-blush-100,
+body.admin-dark .border-blush-200 {
+  border-color: rgba(255, 126, 184, 0.2) !important;
+}
+
+/* === Rounded Corners Everywhere & Full Dark/Light Polish === */
+.admin-sidebar,
+.admin-topbar,
+.admin-quick-card,
+.bg-white,
+section,
+table,
+dialog,
+.item {
+  border-radius: 1.25rem !important;
+}
+.admin-sidebar a,
+button {
+  border-radius: 9999px !important;
+}
+dialog input:not([type="checkbox"]),
+dialog select,
+dialog textarea {
+  border-radius: 0.9rem !important;
+}
+input[type="search"] {
+  border-radius: 9999px !important;
+}
+.admin-topbar {
+  border-radius: 0 0 1.25rem 1.25rem !important;
+}
+@media (max-width: 768px) {
+  .admin-sidebar {
+    border-radius: 1rem !important;
+    margin: 0.5rem !important;
+  }
+  main {
+    padding: 1rem !important;
+  }
+}
+
+/* === Fix Dark Mode Header Bar & Clean Background === */
+body.admin-dark {
+  background-image: none !important;
+  background-color: #120b10 !important;
+}
+body.admin-dark main > div:first-child {
+  background-color: #1f131b !important;
+  border: 1px solid rgba(255, 126, 184, 0.18) !important;
+  border-radius: 1.25rem !important;
+}
+body.admin-dark > .bar,
+body.admin-dark > .layout > aside,
+body.admin-dark .item,
+body.admin-dark dialog {
+  background: #1f131b !important;
+  border-color: rgba(255, 126, 184, 0.2) !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .layout .heading,
+body.admin-dark .notice {
+  background: #24151f !important;
+  border-color: rgba(255, 126, 184, 0.22) !important;
+  color: #f5c2da !important;
+}
+body.admin-dark > .layout > aside nav :is(a, button) {
+  color: #f5c2da !important;
+}
+body.admin-dark > .layout > aside nav :is(a, button):hover,
+body.admin-dark > .layout > aside nav [aria-current] {
+  background: rgba(255, 111, 176, 0.2) !important;
+  color: #fff !important;
+}
+body.admin-dark textarea {
+  background-color: #2b1925 !important;
+  color: #fce7f3 !important;
+  border-color: rgba(255, 126, 184, 0.28) !important;
+}
+body.admin-dark input[type="date"] {
+  color-scheme: dark;
+}
+
+
+body.admin-dark .admin-topbar strong,
+body.admin-dark > .bar strong {
+  color: #ff8ec4 !important;
+}
+body.admin-dark .admin-topbar span,
+body.admin-dark > .bar span {
+  color: #f8d7e8 !important;
+}
+
+/* === Unified Sleek Dropdown (<select>) Styling === */
+select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border-radius: 9999px !important;
+  padding: 0.45rem 1.05rem 0.45rem 2.2rem !important;
+  border: 1.5px solid rgba(194, 24, 106, 0.28) !important;
+  background-color: #fffafd !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c2186a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: left 0.85rem center !important;
+  background-size: 14px !important;
+  color: #4a2335 !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+select:focus {
+  outline: none !important;
+  border-color: #ff4f9d !important;
+  box-shadow: 0 0 0 3px rgba(255, 79, 157, 0.18) !important;
+}
+body.admin-dark select {
+  background-color: #2b1925 !important;
+  border-color: rgba(255, 126, 184, 0.32) !important;
+  color: #fce7f3 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ff8ec4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+}
+
+/* === Custom Rounded Dropdown Menu === */
+.kiav-select-wrap {
+  position: relative;
+  display: inline-block;
+  min-width: 135px;
+}
+.kiav-select-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px !important;
+  border: 1.5px solid rgba(194, 24, 106, 0.28);
+  background: #fffafd;
+  color: #4a2335;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.kiav-select-btn:hover {
+  border-color: #ff4f9d;
+}
+.kiav-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 111, 176, 0.25);
+  border-radius: 1rem !important;
+  box-shadow: 0 12px 30px rgba(105, 38, 76, 0.18);
+  padding: 0.35rem;
+  z-index: 90;
+}
+.kiav-select-opt {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.7rem !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a2335;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.kiav-select-opt:hover {
+  background: #fff0f7;
+  color: #c2186a;
+}
+.kiav-select-opt.is-selected {
+  background: linear-gradient(135deg, #ff6fb0 0%, #c2186a 100%);
+  color: #ffffff;
+}
+body.admin-dark .kiav-select-btn {
+  background: #2b1925 !important;
+  border-color: rgba(255, 126, 184, 0.32) !important;
+  color: #fce7f3 !important;
+}
+body.admin-dark .kiav-select-menu {
+  background: #1f131b !important;
+  border-color: rgba(255, 126, 184, 0.25) !important;
+}
+body.admin-dark .kiav-select-opt {
+  color: #fce7f3 !important;
+}
+body.admin-dark .kiav-select-opt:hover {
+  background: rgba(255, 111, 176, 0.18) !important;
+}

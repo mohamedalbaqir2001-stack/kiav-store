@@ -1,0 +1,280 @@
+.social-contact-stack {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.social-contact-stack .whatsapp-contact {
+  position: static;
+}
+
+.instagram-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem 0.45rem 0.45rem;
+  border: 1px solid #efc5d7;
+  border-radius: 2rem;
+  background: #fff8fb;
+  color: #57263b;
+  box-shadow: 0 5px 20px #63314830;
+  text-decoration: none;
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.instagram-contact:hover {
+  background: #fce6f0;
+  box-shadow: 0 7px 24px #63314840;
+}
+
+.instagram-contact:focus-visible {
+  outline: 3px solid #a5285d;
+  outline-offset: 3px;
+}
+
+.instagram-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 105%, #ffd76a 0%, #fa7e1e 27%, #d62976 55%, #962fbf 75%, #4f5bd5 100%);
+  color: white;
+}
+
+.instagram-contact-text {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.35;
+}
+
+.instagram-contact-text strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.instagram-contact-text span {
+  color: #725464;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .social-contact-stack {
+    inset-inline-end: max(0.7rem, env(safe-area-inset-left));
+    bottom: max(0.7rem, env(safe-area-inset-bottom));
+    gap: 0.4rem;
+  }
+  .instagram-contact { gap: 0.4rem; padding: 0.3rem 0.45rem; }
+  .instagram-contact-icon { width: 2.4rem; height: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagram-contact { transition: none; }
+}
+
+/* Keep the icons in place while their labels reveal toward the right. */
+.social-contact-stack {
+  left: max(1rem, env(safe-area-inset-left));
+  right: auto;
+  align-items: flex-start;
+}
+
+.social-contact-stack .whatsapp-contact,
+.social-contact-stack .instagram-contact {
+  box-sizing: border-box;
+  direction: ltr;
+  display: flex;
+  justify-content: flex-start;
+  gap: 0;
+  width: 3.7rem;
+  height: 3.7rem;
+  padding: 0.4rem;
+  overflow: hidden;
+  transition: width 260ms cubic-bezier(.2,.75,.25,1), background 160ms ease, box-shadow 160ms ease;
+}
+
+.social-contact-stack .whatsapp-contact-icon,
+.social-contact-stack .instagram-contact-icon {
+  flex: 0 0 2.8rem;
+}
+
+.social-contact-stack .whatsapp-contact-text,
+.social-contact-stack .instagram-contact-text {
+  flex: 0 0 auto;
+  margin-left: 0.65rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition: opacity 130ms ease, transform 220ms ease;
+}
+
+.social-contact-stack a:focus-visible,
+.social-contact-stack a.is-expanded {
+  width: 12rem;
+}
+
+.social-contact-stack a:focus-visible > span:last-child,
+.social-contact-stack a.is-expanded > span:last-child {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 70ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-contact-stack a:hover { width: 12rem; }
+  .social-contact-stack a:hover > span:last-child {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 70ms;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-contact-stack {
+    left: max(0.65rem, env(safe-area-inset-left));
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    gap: 0.35rem;
+  }
+  .social-contact-stack .whatsapp-contact,
+  .social-contact-stack .instagram-contact {
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0.25rem;
+  }
+  .social-contact-stack .whatsapp-contact-icon,
+  .social-contact-stack .instagram-contact-icon {
+    flex-basis: 2.3rem;
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+  .social-contact-stack a.is-expanded,
+  .social-contact-stack a:focus-visible { width: 10.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-contact-stack a,
+  .social-contact-stack a > span:last-child {
+    transition: none;
+    transform: none;
+  }
+}
+
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .55rem .8rem;
+  border: 1px solid #efd1df;
+  border-radius: 1rem;
+  background: #fff6fa;
+  color: #57263b;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.contact-social-link:hover { background: #fce5f0; transform: translateY(-2px); }
+.contact-social-link:focus-visible { outline: 2px solid #a5285d; outline-offset: 3px; }
+.contact-social-link > span:last-child { display: grid; }
+.contact-social-link small { color: #725464; font-size: .75rem; }
+.contact-social-symbol {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: white;
+}
+.contact-social-whatsapp { background: #168b4e; }
+.contact-social-instagram { background: radial-gradient(circle at 30% 105%, #ffd76a, #fa7e1e 27%, #d62976 55%, #962fbf 75%, #4f5bd5); }
+@media (prefers-reduced-motion: reduce) {
+  .contact-social-link { transition: none; }
+}
+
+#contactSection .contact-social-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block: .9rem;
+}
+#contactSection .contact-social-link {
+  min-width: 0;
+  padding: .8rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #fff, #fff0f7);
+  border-color: #f0cada;
+  box-shadow: 0 4px 14px #a8176010;
+}
+#contactSection .contact-social-symbol {
+  flex: 0 0 2.65rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .9rem;
+  background: #fce1ed;
+  color: #a81760;
+  border: 1px solid #f0c5d8;
+}
+#contactSection .contact-social-link strong { color: #87234e; font-weight: 800; }
+#contactSection .contact-social-link small { overflow-wrap: anywhere; font-weight: 600; }
+@media (max-width: 480px) {
+  #contactSection .contact-social-links { grid-template-columns: 1fr; }
+}
+
+/* Animated Instagram Follow Welcome Card */
+@keyframes igWelcomeSlideIn {
+  0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes igDollFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-5px) rotate(3deg); }
+}
+
+.ig-welcome-toast {
+  position: fixed;
+  bottom: 1.15rem;
+  right: 1.15rem;
+  left: auto;
+  z-index: 55;
+  width: min(360px, calc(100vw - 2rem));
+  border-radius: 22px;
+  border: 1.5px solid #f5bfd8;
+  background: linear-gradient(145deg, #ffffff 0%, #fff4f9 100%);
+  box-shadow: 0 18px 42px -12px rgba(165, 11, 83, 0.28);
+  padding: 0.95rem 1rem;
+  animation: igWelcomeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html[dir="ltr"] .ig-welcome-toast,
+html[lang="en"] .ig-welcome-toast {
+  left: 1.15rem;
+  right: auto;
+}
+
+@media (max-width: 640px) {
+  .ig-welcome-toast {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+}
+
+html[data-theme="dark"] .ig-welcome-toast {
+  background: linear-gradient(145deg, #24121d 0%, #1a0d15 100%);
+  border-color: rgba(255, 141, 194, 0.35);
+  box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.6);
+}
+
+.ig-welcome-doll {
+  animation: igDollFloat 2.8s ease-in-out infinite;
+}

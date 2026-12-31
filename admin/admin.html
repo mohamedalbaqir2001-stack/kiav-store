@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم الإدارية — Kiav Store</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/admin-polish.css" />
+  <link rel="stylesheet" href="../css/admin-theme.css?v=2" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/lucide-fallback.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="../js/config.js?v=6"></script>
+  <script src="../js/auth.js?v=6"></script>
+  <script src="../js/admin-guard.js?v=4"></script>
+  <script defer src="../js/catalog-seed.js?v=4"></script>
+  <script defer src="../js/catalog-data.js?v=6"></script>
+  <script defer src="../js/admin-pro.js?v=3"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', system-ui, sans-serif; background-color: #fff5fa; color: #4a2335; }
+    .topbar-gradient { background: linear-gradient(90deg, #ff7eb8 0%, #ff58a3 50%, #ff7eb8 100%); }
+    .btn-pink { background: linear-gradient(135deg, #ff6fb0 0%, #ff4794 100%); }
+    .order-meta-sub { display: block; font-size: 0.78rem; color: #7a4b61; margin-top: 0.15rem; }
+    .order-items-list { margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: #57263b; }
+    .order-items-list li + li { margin-top: 0.15rem; }
+  </style>
+</head>
+<body class="min-h-screen admin-orders">
+  <!-- Top Bar -->
+  <div class="topbar-gradient admin-topbar">
+    <strong>Kiav Store</strong><span>إدارة المتجر</span><a href="../index.html">عرض المتجر</a>
+  </div>
+
+  <aside class="admin-sidebar" aria-label="التنقل في لوحة الإدارة">
+    <div class="admin-brand">
+      <span class="admin-brand-name">Kiav Store</span>
+      <span>إدارة المتجر</span>
+    </div>
+    <nav>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#ordersSection">الطلبات</a>
+      <a href="/admin/catalog.html">المنتجات والأقسام</a>
+      <a href="/admin/inventory.html">الجرد الشامل</a>
+      <a href="/admin/reviews.html">آراء الزبائن</a>
+      <a href="../index.html">عرض المتجر</a>
+    </nav>
+  </aside>
+  <main class="max-w-[1340px] mx-auto px-6 py-8">
+    <div class="flex justify-between items-center mb-8 flex-wrap gap-3">
+      <h1 class="text-2xl font-bold text-[#c2186a]">إدارة الطلبات</h1>
+      <div class="flex gap-2 flex-wrap items-center">
+        <button id="adminBellBtn" type="button" class="relative bg-white border border-blush-200 text-[#c2186a] px-3 py-2 rounded-full font-bold" title="الطلبات قيد الانتظار">
+          🔔 <span id="adminBellBadge" style="display:none;background:#ef4444;color:#ffffff;font-size:0.75rem;padding:0.1rem 0.45rem;border-radius:9999px;font-weight:800;margin-right:0.25rem;">0</span>
+        </button>
+        <button id="adminDarkBtn" type="button" class="bg-white border border-blush-200 text-[#c2186a] px-4 py-2 rounded-full font-bold">الوضع الليلي 🌙</button>
+        <button id="exportOrdersBtn" type="button" class="bg-blush-200 text-[#c2186a] px-4 py-2 rounded-full font-bold">تصدير Excel ↓</button>
+        <button id="exportOrdersPdfBtn" type="button" onclick="window.print()" class="bg-blush-200 text-[#c2186a] px-4 py-2 rounded-full font-bold">تصدير PDF</button>
+        <button id="refreshBtn" type="button" class="bg-blush-200 text-[#c2186a] px-4 py-2 rounded-full font-bold">تحديث ↻</button>
+        <div class="relative">
+          <button id="adminAccountMenuBtn" type="button" class="bg-[#c2186a] text-white px-4 py-2 rounded-full font-bold">حسابي ▾</button>
+          <div id="adminAccountMenu" hidden class="bg-white border border-blush-200 shadow-lg p-3" style="position:absolute;left:0;top:110%;min-width:230px;z-index:50;border-radius:1.25rem;">
+            <div class="text-xs text-[#7a4b61] mb-2 pb-2 border-b border-blush-100" id="adminAccountEmail">حساب المدير</div>
+            <button id="adminSwitchAccountBtn" type="button" class="w-full text-right px-3 py-2 text-sm font-bold text-[#c2186a] hover:bg-blush-50 rounded-full block mb-1">تسجيل الدخول / تبديل الحساب</button>
+            <button id="admin2faOpenBtn" type="button" onclick="document.getElementById('adminAccountMenu').hidden=true;document.getElementById('admin2faModal').style.display='flex';if(window.kiavLoad2fa)window.kiavLoad2fa();" class="w-full text-right px-3 py-2 text-sm font-bold text-[#c2186a] hover:bg-blush-50 rounded-full block mb-1">Google Authenticator 🔐</button>
+            <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener" class="w-full text-right px-3 py-2 text-sm font-bold text-[#7a4b61] hover:bg-blush-50 rounded-full block mb-1">نسيت كلمة المرور؟</a>
+            <button id="logoutBtn" type="button" class="w-full text-right px-3 py-2 text-sm font-bold text-red-600 hover:bg-red-50 rounded-full block">تسجيل الخروج</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Priority 1: KPI Stats -->
+    <div id="overview" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100"><span id="statTotal" class="text-3xl font-black text-[#c2186a] block">0</span><span class="text-sm text-[#9e0f55]">إجمالي الطلبات</span></div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100"><span id="statPending" class="text-3xl font-black text-[#ff4f9d] block">0</span><span class="text-sm text-[#9e0f55]">قيد الانتظار</span></div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100"><span id="statCompleted" class="text-3xl font-black text-[#10b981] block">0</span><span class="text-sm text-[#9e0f55]">مكتملة</span></div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100"><span id="statTotalSales" class="text-3xl font-black text-[#c2186a] block">0</span><span class="text-sm text-[#9e0f55]">قيمة الطلبات المكتملة</span></div>
+    </div>
+
+    <!-- Priority 2: Quick Access Bar -->
+    <div class="admin-quick-bar mb-6">
+      <a href="/admin/inventory.html" class="admin-quick-card">
+        <i data-lucide="package" class="w-5 h-5 text-[#c2186a]"></i>
+        <span>الجرد الشامل والمخزون</span>
+      </a>
+      <a href="/admin/catalog.html" class="admin-quick-card">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#c2186a]"></i>
+        <span>إدارة المنتجات والأقسام</span>
+      </a>
+      <a href="/admin/reviews.html" class="admin-quick-card">
+        <i data-lucide="star" class="w-5 h-5 text-[#c2186a]"></i>
+        <span>آراء وتقييمات الزبائن</span>
+      </a>
+      <a href="../index.html" target="_blank" class="admin-quick-card">
+        <i data-lucide="external-link" class="w-5 h-5 text-[#c2186a]"></i>
+        <span>معاينة المتجر مباشرة</span>
+      </a>
+    </div>
+
+    <!-- Status Filter Pills & Search in One Balanced Row -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="admin-pro-pills mb-0" id="orderStatusPills" style="margin-bottom:0;">
+        <button type="button" class="admin-pill is-active" data-status="all">الكل</button>
+        <button type="button" class="admin-pill" data-status="pending">قيد الانتظار</button>
+        <button type="button" class="admin-pill" data-status="shipping">قيد التوصيل</button>
+        <button type="button" class="admin-pill" data-status="completed">مكتملة</button>
+        <button type="button" class="admin-pill" data-status="cancelled">ملغاة</button>
+      </div>
+      <input id="adminSearch" type="search" placeholder="ابحث برقم الطلب، الاسم، الهاتف أو المحافظة..." class="flex-1 min-w-[260px] max-w-md p-3 rounded-full border border-blush-200 focus:outline-none focus:ring-2 focus:ring-blush-400" />
+    </div>
+    <p id="ordersNotice" role="status" aria-live="polite" class="mb-3"></p>
+
+    <!-- Orders Table -->
+    <div id="ordersSection" class="bg-white rounded-2xl shadow-sm border border-blush-100 overflow-x-auto mb-8">
+      <table class="w-full text-right">
+        <thead class="bg-blush-50 text-[#c2186a]">
+          <tr>
+            <th class="p-4">رقم الطلب</th>
+            <th class="p-4">العميل والهاتف</th>
+            <th class="p-4">المحافظة والعنوان</th>
+            <th class="p-4">المنتجات والدفع</th>
+            <th class="p-4">المجموع</th>
+            <th class="p-4">الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody" class="divide-y divide-blush-100"></tbody>
+      </table>
+    </div>
+
+    <!-- Analytics & Activity Log -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100">
+        <h2 class="font-bold text-[#c2186a] mb-4">زوار المتجر والأجهزة</h2>
+        <div id="analyticsVisitors"></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100">
+        <h2 class="font-bold text-[#c2186a] mb-4">أكثر المحافظات طلباً</h2>
+        <div id="analyticsGovs"></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100">
+        <h2 class="font-bold text-[#c2186a] mb-4">توزيع حالات الطلبات</h2>
+        <div id="analyticsStatus"></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-blush-100">
+        <h2 class="font-bold text-[#c2186a] mb-4">سجل النشاطات الأخير</h2>
+        <ul id="adminActivityList" class="max-h-56 overflow-y-auto"></ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Details Modal -->
+  <dialog id="orderDetailsModal" class="p-0 rounded-2xl border border-blush-200 shadow-xl max-w-md w-full">
+    <div class="bg-white p-6 rounded-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="odTitle" class="text-lg font-bold text-[#c2186a]">تفاصيل الطلب</h3>
+        <button type="button" aria-label="إغلاق" onclick="document.getElementById('orderDetailsModal').close()" class="w-9 h-9 rounded-full border border-blush-200 font-bold">×</button>
+      </div>
+      <div class="space-y-2 text-sm mb-4">
+        <p><strong>الزبون:</strong> <span id="odCustomer"></span></p>
+        <p><strong>العنوان:</strong> <span id="odAddress"></span></p>
+        <p><strong>المجموع:</strong> <span id="odTotal" class="font-bold text-[#c2186a]"></span></p>
+        <div><strong>المنتجات:</strong><ul id="odItems" class="mt-1 space-y-1 text-xs text-[#7a4b61]"></ul></div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mb-4" id="odQuickStatus">
+        <button type="button" data-od-status="pending" class="admin-pill text-xs">قيد الانتظار</button>
+        <button type="button" data-od-status="shipping" class="admin-pill text-xs">قيد التوصيل</button>
+        <button type="button" data-od-status="completed" class="admin-pill text-xs">مكتمل ✓</button>
+        <button type="button" data-od-status="cancelled" class="admin-pill text-xs">ملغي</button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="odPrintInvoice" type="button" onclick="window.print()" class="text-center py-2 px-4 rounded-full bg-blush-200 text-[#c2186a] font-bold text-sm">طباعة الفاتورة 🖨️</button>
+        <button id="odCopyPhone" type="button" class="text-center py-2 px-4 rounded-full bg-blush-100 text-[#c2186a] font-bold text-sm">نسخ رقم الهاتف</button>
+        <a id="odWaConfirm" href="#" target="_blank" rel="noopener" class="text-center py-2.5 px-4 rounded-full bg-emerald-600 text-white font-bold text-sm">إرسال تأكيد الطلب (واتساب)</a>
+        <a id="odWaShip" href="#" target="_blank" rel="noopener" class="text-center py-2.5 px-4 rounded-full bg-[#c2186a] text-white font-bold text-sm">إشعار الشحن: تم التوديع للتوصيل (واتساب)</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    let orders = [];
+    const body = document.getElementById('ordersBody');
+    const search = document.getElementById('adminSearch');
+
+    function cell(text, subText) {
+      const td = document.createElement('td');
+      td.className = 'p-4';
+      const main = document.createElement('span');
+      main.className = 'font-bold block';
+      main.textContent = text || '—';
+      td.appendChild(main);
+      if (subText) {
+        const sub = document.createElement('span');
+        sub.className = 'order-meta-sub';
+        sub.textContent = subText;
+        td.appendChild(sub);
+      }
+      return td;
+    }
+
+    function itemsCell(order) {
+      const td = document.createElement('td');
+      td.className = 'p-4';
+      const list = Array.isArray(order.items) ? order.items : [];
+      if (list.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'order-items-list';
+        list.forEach(item => {
+          const li = document.createElement('li');
+          const title = String(item?.name || item?.title || 'منتج');
+          const qty = Number(item?.qty) || 1;
+          li.textContent = `${title} ×${qty}`;
+          ul.appendChild(li);
+        });
+        td.appendChild(ul);
+      } else {
+        const empty = document.createElement('span');
+        empty.className = 'order-meta-sub';
+        empty.textContent = 'بدون تفاصيل منتجات';
+        td.appendChild(empty);
+      }
+      if (order.payment_method) {
+        const pay = document.createElement('span');
+        pay.className = 'order-meta-sub';
+        const extra = order.wallet_number ? ` (${order.wallet_number})` : '';
+        pay.textContent = `الدفع: ${order.payment_method}${extra}`;
+        td.appendChild(pay);
+      }
+      return td;
+    }
+
+    async function loadOrders() {
+      const client = window.KiavAuth && window.KiavAuth.getClient();
+      if (!client) {
+        showNotice('تعذر تحميل الطلبات حالياً.');
+        return;
+      }
+      const session = await window.KiavAuth.getSession();
+      if (!session || !session.user) {
+        orders = [];
+        body.replaceChildren();
+        return;
+      }
+      const { data, error } = await client.from('orders').select('*').order('created_at', { ascending: false });
+      if (error) {
+        showNotice('تعذر تحميل الطلبات. تأكد من صلاحيات المدير ثم حاول مجدداً.');
+        return;
+      }
+      orders = data || [];
+      updateStats();
+      if (window.KiavAdminPro) window.KiavAdminPro.renderAnalytics(orders);
+      render();
+    }
+
+    function showNotice(message) {
+      document.getElementById('ordersNotice').textContent = message;
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = orders.length.toLocaleString('ar-IQ');
+      document.getElementById('statPending').textContent = orders.filter(o => o.status === 'pending').length.toLocaleString('ar-IQ');
+      document.getElementById('statCompleted').textContent = orders.filter(o => o.status === 'completed').length.toLocaleString('ar-IQ');
+      const total = orders.filter(o => o.status === 'completed').reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
+      document.getElementById('statTotalSales').textContent = total.toLocaleString('ar-IQ') + ' د.ع';
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = orders.filter(o =>
+        [o.customer_name, o.customer_phone, o.order_id, o.city, o.address]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+          .includes(q)
+      );
+      showNotice(filtered.length ? '' : 'لا توجد طلبات مطابقة للعرض.');
+      body.replaceChildren();
+
+      filtered.forEach(o => {
+        const tr = document.createElement('tr');
+        const seq = orders.length - orders.indexOf(o);
+        o._seq = seq;
+        const dateStr = o.created_at ? new Date(o.created_at).toLocaleDateString('ar-IQ') : '';
+        tr.appendChild(cell(`#${seq}`, dateStr));
+        tr.appendChild(cell(o.customer_name || '—', o.customer_phone || ''));
+        tr.appendChild(cell(o.city || '—', o.address || ''));
+        tr.appendChild(itemsCell(o));
+        tr.appendChild(cell(`${Number(o.total_amount || 0).toLocaleString('en-US')} د.ع`));
+
+        const statusTd = document.createElement('td');
+        statusTd.className = 'p-4';
+        const select = document.createElement('select');
+        select.className = 'status-select p-2 rounded-lg border border-blush-200';
+        select.dataset.id = String(o.id ?? '');
+        [
+          ['pending', 'قيد الانتظار'],
+          ['completed', 'مكتملة'],
+          ['cancelled', 'ملغاة']
+        ].forEach(([val, label]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = label;
+          if ((o.status || 'pending') === val) opt.selected = true;
+          select.appendChild(opt);
+        });
+        statusTd.appendChild(select);
+        tr.appendChild(statusTd);
+        body.appendChild(tr);
+      });
+    }
+
+    search.addEventListener('input', render);
+    body.addEventListener('click', event => {
+      const subPhone = event.target.closest('td:nth-child(2) .order-meta-sub');
+      if (subPhone && subPhone.textContent.trim()) {
+        event.stopPropagation();
+        const raw = subPhone.textContent.trim();
+        if (navigator.clipboard) navigator.clipboard.writeText(raw).catch(() => {});
+        let p = raw.replace(/\D/g, '');
+        if (p.startsWith('07')) p = '964' + p.slice(1);
+        else if (p.startsWith('7') && p.length === 10) p = '964' + p;
+        showNotice(`تم نسخ الرقم (${raw}) وتحويلك إلى الواتساب...`);
+        window.open(`https://wa.me/${p}`, '_blank', 'noopener');
+        return;
+      }
+      if (event.target.closest('select, button, a')) return;
+      const tr = event.target.closest('tr');
+      const sel = tr && tr.querySelector('.status-select');
+      if (!sel) return;
+      const order = orders.find(o => String(o.id) === sel.dataset.id);
+      if (order && window.KiavAdminPro) window.KiavAdminPro.openOrderModal(order);
+    });
+    body.addEventListener('change', async event => {
+      const select = event.target.closest('.status-select');
+      if (!select) return;
+      const order = orders.find(o => String(o.id) === select.dataset.id);
+      const client = window.KiavAuth && window.KiavAuth.getClient();
+      if (!order || !client) {
+        showNotice('تعذر حفظ حالة الطلب.');
+        render();
+        return;
+      }
+      if (select.value === 'cancelled' && !window.confirm('هل تريد تأكيد إلغاء هذا الطلب؟')) {
+        select.value = order.status || 'pending';
+        return;
+      }
+      select.disabled = true;
+      try {
+        const { error } = await client.from('orders').update({ status: select.value }).eq('id', order.id);
+        if (error) throw error;
+        order.status = select.value;
+        updateStats();
+        if (window.KiavAdminPro) {
+          window.KiavAdminPro.renderAnalytics(orders);
+          window.KiavAdminPro.logActivity('تحديث حالة طلب', `#${order.order_number || order.id} → ${select.value}`);
+          if (select.value === 'completed') window.KiavAdminPro.deductStockForOrder(order);
+        }
+        showNotice('تم تحديث حالة الطلب.');
+      } catch (_) {
+        select.value = order.status || 'pending';
+        showNotice('تعذر حفظ الحالة. حاول مجدداً.');
+      } finally {
+        select.disabled = false;
+      }
+    });
+
+    const refreshBtn = document.getElementById('refreshBtn');
+    refreshBtn?.addEventListener('click', () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'جاري التحديث...';
+      location.reload();
+    });
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+      if (window.KiavAuth) await window.KiavAuth.signOut();
+      location.href = '../index.html';
+    });
+
+    // Account Dropdown Menu
+    const accBtn = document.getElementById('adminAccountMenuBtn');
+    const accMenu = document.getElementById('adminAccountMenu');
+    accBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      if (accMenu) accMenu.hidden = !accMenu.hidden;
+    });
+    document.addEventListener('click', e => {
+      if (accMenu && !accMenu.hidden && !accMenu.contains(e.target) && e.target !== accBtn) {
+        accMenu.hidden = true;
+      }
+    });
+    document.getElementById('adminSwitchAccountBtn')?.addEventListener('click', async () => {
+      if (window.KiavAuth) await window.KiavAuth.signInWithGoogle();
+    });
+    window.addEventListener('kiav:admin-authenticated', e => {
+      const email = e?.detail?.session?.user?.email;
+      const el = document.getElementById('adminAccountEmail');
+      if (el && email) el.textContent = email;
+    });
+
+    // Status Filter Pills
+    document.getElementById('orderStatusPills')?.addEventListener('click', e => {
+      const btn = e.target.closest('.admin-pill');
+      if (!btn) return;
+      document.querySelectorAll('#orderStatusPills .admin-pill').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const statusFilter = btn.dataset.status;
+      body.querySelectorAll('tr').forEach(tr => {
+        const sel = tr.querySelector('.status-select');
+        const rowStatus = sel ? sel.value : 'pending';
+        tr.style.display = (statusFilter === 'all' || rowStatus === statusFilter) ? '' : 'none';
+      });
+    });
+
+    // Export Orders CSV
+    document.getElementById('exportOrdersBtn')?.addEventListener('click', () => {
+      const safe = v => {
+        const s = String(v ?? '').replace(/"/g, '""');
+        return /^[=+\-@\t\r]/.test(s) ? `"'${s}"` : `"${s}"`;
+      };
+      const rows = [['رقم الطلب', 'الزبون', 'الهاتف', 'المحافظة', 'العنوان', 'المجموع (د.ع)', 'الحالة']];
+      orders.forEach(o => {
+        rows.push([
+          safe(o.order_id || o.order_number || o.id || ''),
+          safe(o.customer_name || ''),
+          safe(o.customer_phone || o.phone || ''),
+          safe(o.city || o.governorate || ''),
+          safe(o.address || ''),
+          Number(o.total_amount ?? o.total) || 0,
+          safe(o.status || 'pending')
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kiav-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('kiav:admin-authenticated', loadOrders);
+  </script>
+  <!-- Google Authenticator (2FA) Modal -->
+  <div id="admin2faModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(20,10,16,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:1rem;">
+    <div class="bg-white p-6 rounded-2xl text-center max-w-md w-full shadow-xl border border-blush-200">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-lg font-bold text-[#c2186a]">Google Authenticator (2FA)</h3>
+        <button type="button" aria-label="إغلاق" onclick="document.getElementById('admin2faModal').style.display='none'" class="w-9 h-9 rounded-full border border-blush-200 font-bold">×</button>
+      </div>
+      <p id="tfaStatusBadge" class="text-xs font-bold mb-3 text-[#7a4b61]">جاري التحميل...</p>
+      <img id="tfaQrImg" alt="QR Code" class="mx-auto mb-3 rounded-xl border border-blush-100" style="width:170px;height:170px;" />
+      <p class="text-xs text-[#7a4b61] mb-2">المفتاح السري: <code id="tfaSecretCode" dir="ltr" class="font-bold text-[#c2186a]">...</code> <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('tfaSecretCode').textContent);this.textContent='تم النسخ ✓';" class="px-2 py-0.5 rounded-full bg-blush-100 text-[#c2186a] text-xs font-bold">نسخ</button></p>
+      <input id="tfaCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="أدخل الرمز المكون من 6 أرقام" class="w-full text-center p-2.5 rounded-full border border-blush-200 mb-3 font-bold" dir="ltr" />
+      <p id="tfaMsg" class="text-xs font-bold mb-3 text-[#c2186a]"></p>
+      <div class="flex gap-2 justify-center">
+        <button id="tfaVerifyBtn" type="button" style="padding:0.6rem 1.4rem;white-space:nowrap;" class="rounded-full bg-[#c2186a] text-white font-bold text-sm">تفعيل والتحقق</button>
+        <button id="tfaDisableBtn" type="button" style="padding:0.6rem 1.2rem;white-space:nowrap;" class="rounded-full bg-blush-100 text-[#c2186a] font-bold text-sm">إيقاف</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.kiavLoad2fa = async () => {
+      const badge = document.getElementById('tfaStatusBadge');
+      try {
+        const token = window.KiavAuth ? await window.KiavAuth.getIdToken() : null;
+        if (!token) { if (badge) badge.textContent = 'يرجى تسجيل الدخول بحساب المدير أولاً.'; return; }
+        const res = await fetch('/api/admin/2fa', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' });
+        if (!res.ok) { if (badge) badge.textContent = 'تعذر التحميل (' + res.status + ')'; return; }
+        const d = await res.json();
+        document.getElementById('tfaSecretCode').textContent = d.secret;
+        document.getElementById('tfaQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(d.otpauth);
+        if (badge) badge.textContent = d.enabled ? 'الحالة: مفعّلة ✓' : 'الحالة: غير مفعّلة';
+      } catch (e) {
+        if (badge) badge.textContent = 'تعذر الاتصال بالسيرفر.';
+      }
+    };
+    document.getElementById('admin2faOpenBtn')?.addEventListener('click', () => {
+      window.kiavLoad2fa();
+    });
+    document.getElementById('tfaVerifyBtn')?.addEventListener('click', async () => {
+      const token = window.KiavAuth ? await window.KiavAuth.getIdToken() : null;
+      const code = document.getElementById('tfaCodeInput').value.trim();
+      const res = await fetch('/api/admin/2fa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ code })
+      });
+      document.getElementById('tfaMsg').textContent = res.ok ? 'تم التفعيل والتحقق بنجاح ✓' : `الرمز غير صحيح (${res.status})، حاول مجدداً.`;
+      if (res.ok) window.kiavLoad2fa();
+    });
+    document.getElementById('tfaDisableBtn')?.addEventListener('click', async () => {
+      const token = window.KiavAuth ? await window.KiavAuth.getIdToken() : null;
+      const res = await fetch('/api/admin/2fa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ action: 'disable' })
+      });
+      if (res.ok) {
+        document.getElementById('tfaMsg').textContent = 'تم إيقاف المصادقة الثنائية.';
+        window.kiavLoad2fa();
+      }
+    });
+  </script>
+
+  <button id="kiavAiLeadsBtn" type="button" style="position:fixed;bottom:20px;left:20px;z-index:9990;background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(236,72,153,.35);cursor:pointer">🤖 مرجع المساعد الذكي</button>
+  <div id="kiavAiLeadsModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px">
+    <div style="background:#fff;color:#111827;width:620px;max-width:100%;max-height:80vh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+      <div style="padding:14px 18px;background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:15px">🤖 مرجع استفسارات المساعد الذكي (AI Leads)</strong>
+        <button id="kiavAiLeadsClose" type="button" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <div id="kiavAiLeadsBody" style="padding:14px;overflow-y:auto;flex:1;font-size:13px">جاري التحميل...</div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const modal = document.getElementById('kiavAiLeadsModal');
+      const body = document.getElementById('kiavAiLeadsBody');
+      const loadLeads = async () => {
+        body.textContent = 'جاري التحميل...';
+        try {
+          const token = window.KiavAuth ? await window.KiavAuth.getIdToken() : null;
+          const res = await fetch('/api/admin/ai-leads', { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+          const data = await res.json();
+          if (!res.ok || !data.ok) { body.textContent = 'تعذر التحميل (' + res.status + ')'; return; }
+          if (!data.leads.length) { body.textContent = 'لا توجد استفسارات من المساعد الذكي حتى الآن.'; return; }
+          body.innerHTML = data.leads.map(l => `
+            <div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:10px;background:#fdf2f8">
+              <div style="font-size:11px;color:#6b7280;margin-bottom:4px">${new Date(l.time).toLocaleString('ar-IQ')} • اللغة: ${l.lang}</div>
+              <div style="font-weight:700;margin-bottom:4px">الزبون: ${String(l.message).replace(/</g,'&lt;')}</div>
+              <div style="color:#374151">الرد الآلي: ${String(l.reply).replace(/</g,'&lt;')}</div>
+            </div>
+          `).join('');
+        } catch { body.textContent = 'حدث خطأ أثناء جلب البيانات.'; }
+      };
+      document.getElementById('kiavAiLeadsBtn').onclick = () => { modal.style.display = 'flex'; loadLeads(); };
+      document.getElementById('kiavAiLeadsClose').onclick = () => { modal.style.display = 'none'; };
+    })();
+  </script>
+</body>
+</html>

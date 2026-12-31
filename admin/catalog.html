@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إدارة الكتالوج — Kiav Store</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/catalog-admin.css">
+  <link rel="stylesheet" href="../css/admin-theme.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="../js/config.js?v=6"></script>
+  <script src="../js/auth.js?v=6"></script>
+  <script src="../js/admin-guard.js?v=4"></script>
+  <script defer src="../js/catalog-seed.js?v=4"></script>
+  <script defer src="../js/catalog-data.js?v=6"></script>
+  <script defer src="../js/catalog-admin.js?v=6"></script>
+</head>
+<body>
+  <header class="bar"><strong>Kiav Store</strong><span>إدارة الكتالوج</span><button id="adminDarkBtn" type="button" style="margin-inline-start:auto;">الوضع الليلي 🌙</button><a href="../index.html" style="margin-inline-start:0;">عرض المتجر</a></header>
+  <div class="layout">
+    <aside>
+      <nav aria-label="أقسام الإدارة">
+        <a href="admin.html">الطلبات والإحصائيات</a>
+        <a href="inventory.html">الجرد الشامل</a>
+        <a href="reviews.html">آراء الزبائن</a>
+        <button type="button" data-tab="products" aria-current="page">المنتجات</button>
+        <button type="button" data-tab="categories">التصنيفات</button>
+        <button type="button" data-tab="inventory">المخزون</button>
+        <button type="button" data-tab="banners">البنرات</button>
+      </nav>
+    </aside>
+    <main>
+      <p class="notice">تُحفظ التعديلات مباشرة على السيرفر وتظهر لجميع الزبائن في المتجر فوراً.</p>
+      <div class="heading"><div><p class="eyebrow">الكتالوج</p><h1 id="sectionTitle">المنتجات</h1></div><button id="addItem" class="primary" type="button">إضافة منتج</button></div>
+      <div class="tools">
+        <input id="filter" type="search" placeholder="ابحث في القائمة" aria-label="بحث">
+        <button id="exportCsvCatalog" type="button">تصدير Excel</button>
+        <button id="exportPdfCatalog" type="button" onclick="window.print()">تصدير PDF</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div id="items" class="items"></div>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="editForm">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <h2 id="dialogTitle" style="margin:0;">تعديل</h2>
+        <button type="button" aria-label="إغلاق" onclick="document.getElementById('editor').close()" style="display:inline-flex;align-items:center;justify-content:center;padding:0;width:36px;height:36px;border-radius:9999px;border:1px solid rgba(255,111,176,0.4);background:rgba(255,111,176,0.14);color:#ff4f9d;font-size:1.3rem;line-height:1;cursor:pointer;">×</button>
+      </div>
+      <div id="productFields" class="fields">
+        <label>اسم المنتج<input name="title" required maxlength="120"></label>
+        <button id="autoTranslateProductBtn" type="button" style="width:100%;margin:0.25rem 0;">✨ ترجمة الاسم والوصف تلقائياً</button>
+        <label>اسم المنتج بالإنجليزية<input name="titleEn" maxlength="120" lang="en" dir="ltr"></label>
+        <label>اسم المنتج بالكوردية<input name="titleKu" maxlength="120" lang="ku" dir="rtl"></label>
+        <div class="pair">
+          <label>السعر بالدينار العراقي<input name="price" type="number" min="0" step="1" required></label>
+          <label>السعر السابق بالدينار العراقي<input name="oldPrice" type="number" min="0" step="1"></label>
+        </div>
+        <div class="pair">
+          <label>التصنيف<select name="category" required></select></label>
+          <label>المخزون<input name="stock" type="number" min="0" step="1" placeholder="فارغ = غير محدد"></label>
+        </div>
+        <label>الوصف<textarea name="description" rows="3"></textarea></label>
+        <label>الوصف بالإنجليزية<textarea name="descriptionEn" rows="3" lang="en" dir="ltr"></textarea></label>
+        <label>الوصف بالكوردية<textarea name="descriptionKu" rows="3" lang="ku" dir="rtl"></textarea></label>
+        <div>
+          <button id="pickGalleryBtn" type="button" class="primary" style="width:100%;margin-bottom:0.4rem;">📷 اختيار صورة من المعرض</button>
+          <input name="imageFile" id="catalogImageFile" type="file" accept="image/*" style="display:none;">
+        </div>
+        <label>أو رابط صورة مباشر (URL)<input name="imageUrl" type="url" dir="ltr" placeholder="https://..."></label>
+        <small>اختر صورة أصغر من 400 KB. تبقى الصورة الحالية عند ترك الحقل فارغاً.</small>
+        <div class="pair"><label class="check"><input name="featured" type="checkbox"> مميز</label><label class="check"><input name="bestseller" type="checkbox"> الأكثر مبيعاً</label></div>
+      </div>
+      <div id="categoryFields" class="fields" hidden><label>اسم التصنيف<input name="categoryName" maxlength="80"></label>
+        <label>اسم التصنيف بالإنجليزية<input name="categoryNameEn" maxlength="80" lang="en" dir="ltr"></label></div>
+      <div id="bannerFields" class="fields" hidden>
+        <label>عنوان البنر<input name="bannerTitle" maxlength="100"></label>
+        <label>عنوان البنر بالإنجليزية<input name="bannerTitleEn" maxlength="100" lang="en" dir="ltr"></label>
+        <label>النص<textarea name="bannerDescription" rows="3"></textarea></label>
+        <label>النص بالإنجليزية<textarea name="bannerDescriptionEn" rows="3" lang="en" dir="ltr"></textarea></label>
+        <label class="check"><input name="active" type="checkbox"> ظاهر في المتجر</label>
+      </div>
+      <div class="actions"><button type="submit" class="primary">حفظ ونشر</button><button id="cancelEdit" type="button">إلغاء</button></div>
+    </form>
+  </dialog>
+  <script>
+    document.getElementById('exportCsvCatalog')?.addEventListener('click', () => {
+      const data = window.KiavCatalog ? window.KiavCatalog.read() : { products: [], categories: [] };
+      const catMap = new Map((data.categories || []).map(c => [c.id, c.name || c.title || c.id]));
+      const safe = v => {
+        const s = String(v ?? '').replace(/"/g, '""');
+        return /^[=+\-@\t\r]/.test(s) ? `"'${s}"` : `"${s}"`;
+      };
+      const rows = [['المنتج', 'التصنيف', 'السعر (د.ع)', 'المخزون', 'القيمة الإجمالية (د.ع)']];
+      (data.products || []).forEach(p => {
+        const stock = p.stock === null || p.stock === undefined || p.stock === '' ? '' : Number(p.stock);
+        const price = Number(p.price) || 0;
+        rows.push([
+          safe(p.title || ''),
+          safe(catMap.get(p.category) || p.category || ''),
+          price,
+          stock === '' ? 'غير محدد' : stock,
+          stock === '' ? '—' : stock * price
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kiav-catalog-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

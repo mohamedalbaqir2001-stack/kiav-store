@@ -1,0 +1,62 @@
+.language-switcher { position: relative; flex: none; }
+.language-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 40px;
+  padding: .3rem .65rem;
+  border: 1px solid #edc6d9;
+  border-radius: 999px;
+  background: #fff8fb;
+  color: #71324e;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.language-trigger svg { width: 26px; height: 26px; }
+.language-trigger:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #a92a6025; }
+.language-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + .5rem);
+  z-index: 60;
+  min-width: 145px;
+  padding: .4rem;
+  border: 1px solid #edc6d9;
+  border-radius: 17px;
+  background: #fff8fb;
+  box-shadow: 0 9px 22px #77304e30;
+  animation: language-open .18s ease-out;
+}
+.language-menu[hidden] { display: none; }
+.language-menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: .45rem .65rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #71324e;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.language-menu button:is(:hover, [aria-pressed="true"]) { background: #f8d9e8; }
+.language-trigger:focus-visible, .language-menu button:focus-visible { outline: 2px solid #b82467; outline-offset: 2px; }
+html[data-theme="dark"] :is(.language-trigger, .language-menu) { background: #352438; border-color: #70465f; color: #ffe0ef; }
+html[data-theme="dark"] .language-menu button { color: #ffe0ef; }
+html[data-theme="dark"] .language-menu button:is(:hover, [aria-pressed="true"]) { background: #59354e; }
+@keyframes language-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 480px) {
+  .language-trigger { padding: .3rem; gap: .15rem; }
+  .language-trigger svg { width: 22px; height: 22px; }
+  .language-trigger > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-menu, .language-trigger { animation: none; transition: none; }
+  .language-trigger:hover { transform: none; }
+}

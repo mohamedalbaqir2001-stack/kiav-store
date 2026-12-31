@@ -1,0 +1,170 @@
+.brand-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: .28em;
+  color: #c2186a;
+  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand-ar {
+  font-family: Cairo, "Segoe UI", Tahoma, sans-serif;
+  font-weight: 800;
+}
+.brand-en {
+  font-family: Pacifico, cursive;
+  font-weight: 400;
+  font-size: 1.05em;
+}
+.brand-divider {
+  align-self: center;
+  width: 1px;
+  height: .8em;
+  background: #db91b1;
+}
+.brand-tagline {
+  margin: .1rem 0 0;
+  color: #965071;
+  font-size: clamp(.62rem, .85vw, .78rem);
+  font-weight: 600;
+  direction: inherit;
+  text-align: start;
+}
+@media (max-width: 640px) {
+  .brand-tagline { display: none; }
+}
+
+.hero-wordmark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .24em;
+  margin: .15em 0 .22em;
+  color: #ad0b57;
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  line-height: 1.35;
+  text-shadow: 0 2px 12px #ffffffb3;
+}
+.hero-wordmark-ar {
+  font-family: Cairo, "Segoe UI", Tahoma, sans-serif;
+  font-weight: 900;
+}
+@media (min-width: 640px) {
+  #heroCarousel .hero-slide[data-slide="0"] .hero-wordmark {
+    max-width: 68%;
+    font-size: clamp(2rem, 4.8vw, 4.2rem);
+    gap: .2em;
+  }
+}
+.hero-wordmark-en {
+  font-family: Pacifico, cursive;
+  font-weight: 400;
+  font-size: .92em;
+  color: #d71970;
+}
+@media (max-width: 480px) {
+  .hero-wordmark { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+}
+
+.hero-love-tagline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: .2rem 0 1rem;
+  padding: .35rem 1.1rem;
+  border: 1px solid #f5b9d4;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, #fff5fa, #ffd9e9);
+  color: #9e1556;
+  font-family: Cairo, "Segoe UI", Tahoma, sans-serif;
+  font-size: clamp(.85rem, 1.7vw, 1.1rem);
+  font-weight: 800;
+  box-shadow: 0 4px 12px #b80d5e1c;
+}
+.hero-heart {
+  width: 1.8rem;
+  height: 1.8rem;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #a50b5340);
+  animation: heart-breathe 3s ease-in-out infinite;
+}
+@keyframes heart-breathe {
+  0%, 100% { transform: scale(1) rotate(-5deg); }
+  50% { transform: scale(1.09) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-heart { animation: none; }
+}
+
+.inline-heart {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-start: .15em;
+  vertical-align: -.2em;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px #a50b5340);
+  animation: heart-breathe 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inline-heart { animation: none; }
+}
+
+/* The same shaded heart used with the category illustrations. */
+.hero-heart,
+.inline-heart,
+svg.lucide-heart,
+svg[data-lucide="heart"],
+i[data-lucide="heart"] {
+  background: url("../assets/categories/heart.svg") center / contain no-repeat;
+  color: transparent !important;
+  stroke: none !important;
+}
+svg.hero-heart > *,
+svg.inline-heart > *,
+svg.lucide-heart > *,
+svg[data-lucide="heart"] > *,
+i[data-lucide="heart"] > * {
+  display: none !important;
+}
+[data-wish] :is(svg.lucide-heart, svg[data-lucide="heart"])[class*="b56689"] {
+  filter: saturate(.55);
+  opacity: .75;
+}
+[data-wish] :is(svg.lucide-heart, svg[data-lucide="heart"])[class*="ff4f9d"] {
+  filter: drop-shadow(0 2px 2px #b5095940);
+}
+.store-header-row {
+  gap: clamp(.75rem, 1.5vw, 1.5rem);
+  flex-wrap: nowrap;
+}
+.store-header-actions {
+  gap: clamp(.4rem, .7vw, .65rem);
+  max-width: 100%;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+.store-header-actions > button, #authButtons > button {
+  white-space: nowrap;
+}
+.store-header-row #searchForm {
+  min-width: 10rem;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.store-header-row > #brandHomeBtn { gap: .65rem; }
+@media (max-width: 767px) {
+  .store-header-row { flex-wrap: nowrap; justify-content: space-between; }
+  .store-header-actions { justify-content: flex-end; flex-wrap: nowrap; }
+}
+.brand-wordmark .locale-en,
+.hero-wordmark .locale-en { display: none; }
+html[lang="en"] :is(.brand-wordmark, .hero-wordmark) .locale-ar { display: none; }
+html[lang="en"] :is(.brand-wordmark, .hero-wordmark) .locale-en {
+  display: inline;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.brand-wordmark .locale-ar,
+.hero-wordmark .locale-ar { unicode-bidi: isolate; }

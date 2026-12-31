@@ -1,0 +1,174 @@
+/* English copy needs room for wrapping in the same responsive components. */
+.scallop-badge .badge-caption {
+  max-width: 10ch;
+  font-size: clamp(.8rem, 1.15vw, 1rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.scallop-badge .badge-heart {
+  margin-top: .25rem;
+  color: #ffe1ef;
+  font-size: .95rem;
+  line-height: 1;
+}
+html[lang="en"] .scallop-badge .badge-caption {
+  max-width: 11ch;
+  line-height: 1.2;
+}
+#heroCarousel .hero-slide[data-slide="2"] span.rounded-full {
+  line-height: 1.45;
+  text-align: center;
+  max-width: 100%;
+}
+html[lang="en"] #heroCarousel .hero-slide[data-slide="0"] > div:last-child {
+  gap: clamp(.35rem, 1vw, .8rem);
+  padding: 1.25rem 3rem 2.75rem;
+}
+html[lang="en"] #heroCarousel .hero-slide[data-slide="0"] > div:last-child > * {
+  margin-block: 0;
+}
+html[lang="en"] .hero-love-tagline {
+  max-width: min(100%, 32rem);
+  text-align: center;
+  line-height: 1.35;
+}
+html[lang="en"] .category-preview {
+  text-align: left;
+}
+html[lang="en"] .category-preview-row {
+  min-width: 0;
+}
+html[lang="en"] .category-preview-row span {
+  overflow-wrap: anywhere;
+}
+html[lang="en"] .social-contact-stack a:is(:hover, :focus-visible, .is-expanded) {
+  width: min(15rem, calc(100vw - 2rem));
+}
+html[lang="en"] .social-contact-stack :is(.instagram-contact-text, .whatsapp-contact-text) {
+  min-width: 0;
+  margin-left: .55rem;
+  text-align: left;
+  white-space: normal;
+}
+html[lang="en"] .social-contact-stack :is(.instagram-contact-text, .whatsapp-contact-text) strong {
+  font-size: .85rem;
+  line-height: 1.3;
+}
+html[lang="en"] .social-contact-stack :is(.instagram-contact-text, .whatsapp-contact-text) > span {
+  font-size: .73rem;
+  line-height: 1.3;
+}
+html[lang="en"] .benefit-kitty {
+  right: auto;
+  left: calc((var(--benefit-index, 0) * 100% / 3) + 100% / 6);
+  animation: none;
+  transform: translateX(-50%);
+  transition: left .75s cubic-bezier(.22,.7,.25,1);
+}
+html[lang="en"] .benefit-card {
+  text-align: left;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+html[lang="en"] .benefit-title,
+html[lang="en"] .benefit-detail {
+  min-width: 0;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+html[lang="en"] #heroCarousel .hero-slide h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+html[lang="en"] #heroCarousel .hero-slide p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+html[lang="en"] .reviews-heading,
+html[lang="en"] .review-card,
+html[lang="en"] #contactSection .contact-intro {
+  text-align: left;
+}
+html[lang="en"] #contactSection .contact-social-link {
+  gap: .5rem;
+  padding: .65rem .5rem;
+}
+html[lang="en"] #contactSection .contact-social-link strong {
+  font-size: .95rem;
+  line-height: 1.35;
+}
+html[lang="en"] #contactSection .contact-social-link small {
+  font-size: .72rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  html[lang="en"] .benefit-cards { align-items: stretch; }
+}
+@media (max-width: 760px) {
+  html[lang="en"] .benefit-cards { grid-template-columns: 1fr; }
+  html[lang="en"] .benefit-kitty { left: 50%; }
+}
+.hero-request-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  max-width: 100%;
+  padding: .35rem .85rem;
+  margin-bottom: .75rem;
+  border: 1px solid #edc4d7;
+  border-radius: 999px;
+  background: #fff8fc;
+  color: #a50b53;
+  box-shadow: 0 3px 9px #a8176018;
+  font-size: clamp(.8rem, 1.3vw, 1rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: middle;
+}
+.hero-request-badge img { width: 1.3em; height: 1.3em; flex: none; }
+html[data-theme="dark"] .hero-request-badge {
+  background: #392338;
+  border-color: #79516a;
+  color: #ffd0e5;
+}
+.drawer-panel.-translate-x-full {
+  visibility: hidden;
+  pointer-events: none;
+}
+.drawer-panel:not(.-translate-x-full) {
+  visibility: visible;
+}
+
+/* Welcome mascot and caption share the badge without overlapping. */
+#heroCarousel .scallop-badge {
+  box-sizing: border-box;
+  width: clamp(112px, 10vw, 152px);
+  height: clamp(112px, 10vw, 152px);
+  padding: 10px;
+  gap: 3px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #f94b99, #c80b63);
+  box-shadow: 0 5px 14px #a8105633, inset 0 1px 2px #ffffff55;
+}
+#heroCarousel .badge-mascot {
+  display: block;
+  width: 44%;
+  height: 44%;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 3px 3px #76053f40);
+}
+#heroCarousel .scallop-badge .badge-caption {
+  max-width: 100%;
+  font-size: clamp(.72rem, 1.05vw, .95rem);
+  line-height: 1.4;
+  text-wrap: balance;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  #heroCarousel .scallop-badge { animation: none; }
+}

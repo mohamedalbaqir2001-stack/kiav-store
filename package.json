@@ -1,0 +1,9 @@
+{
+  "name": "kiav-shop",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/check-syntax.cjs && node tests/check-catalog.cjs && node tests/check-assets.cjs && node tests/check-security.cjs"
+  }
+}

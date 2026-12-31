@@ -1,0 +1,123 @@
+:root {
+  --admin-ink: #432638;
+  --admin-muted: #78566a;
+  --admin-berry: #a81760;
+  --admin-pink: #e63384;
+  --admin-line: #efdce6;
+  --admin-blush: #fff0f7;
+  --admin-shadow: 0 8px 26px rgba(105, 38, 76, .09);
+}
+body {
+  background: radial-gradient(ellipse at 8% 0%, #ffe3f0 0, transparent 34rem), #fffafd !important;
+  color: var(--admin-ink);
+  font-family: Cairo, "Segoe UI", Tahoma, sans-serif !important;
+}
+body > .topbar-gradient {
+  background: rgba(255,255,255,.94);
+  color: var(--admin-berry);
+  border-bottom: 1px solid var(--admin-line);
+  box-shadow: 0 4px 20px #69264c0d;
+  padding: .9rem 1.5rem;
+  backdrop-filter: blur(16px);
+}
+.admin-sidebar, #ordersSection, #overview > div {
+  background: rgba(255,255,255,.97);
+  border: 1px solid var(--admin-line);
+  border-radius: 22px;
+  box-shadow: var(--admin-shadow);
+}
+.admin-sidebar { padding: .9rem; margin: 1rem; }
+.admin-brand {
+  display: grid;
+  gap: .1rem;
+  color: var(--admin-muted);
+  font-size: .85rem;
+  padding: .35rem .8rem .85rem;
+  border-bottom: 1px solid var(--admin-line);
+}
+.admin-brand-name {
+  font-family: Pacifico, cursive;
+  font-size: 1.65rem;
+  color: var(--admin-berry);
+  direction: ltr;
+  text-align: right;
+}
+.admin-sidebar nav { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .7rem; }
+.admin-sidebar nav a {
+  display: block;
+  padding: .7rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--admin-ink);
+  font-weight: 700;
+  transition: background .18s ease;
+}
+.admin-sidebar nav a:hover, .admin-sidebar nav a:focus-visible {
+  background: linear-gradient(110deg, #ffe0ef, #fff1f7);
+  color: var(--admin-berry);
+  border-color: #ffd0e5;
+}
+body > main { min-width: 0; max-width: 1240px !important; }
+body > main > .flex {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--admin-line);
+  border-radius: 24px;
+  background: linear-gradient(120deg, #fff, #ffeaf3);
+  box-shadow: var(--admin-shadow);
+}
+body > main h1 { color: var(--admin-berry); font-weight: 900; }
+#refreshBtn, #logoutBtn {
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+#refreshBtn { background: var(--admin-blush); color: var(--admin-berry); border: 1px solid #ffd5e7; }
+#logoutBtn { background: linear-gradient(120deg, #e63384, #a81760); color: white; box-shadow: 0 5px 16px #c2186a30; }
+#refreshBtn:hover, #logoutBtn:hover { transform: translateY(-1px); }
+#overview > div { transition: transform .2s ease, box-shadow .2s ease; }
+#overview > div:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #69264c20; }
+#overview span:first-child { overflow-wrap: anywhere; color: var(--admin-berry); }
+#overview span:last-child { color: var(--admin-muted); font-weight: 700; }
+#adminSearch {
+  background: white;
+  color: var(--admin-ink);
+  border: 1px solid var(--admin-line);
+  box-shadow: 0 4px 14px #69264c0b;
+}
+#ordersNotice { color: var(--admin-berry); min-height: 1.5em; font-size: .9rem; font-weight: 700; }
+#ordersSection { overflow-x: auto; }
+#ordersSection table { border-collapse: collapse; }
+#ordersSection thead { background: var(--admin-blush); color: var(--admin-berry); }
+#ordersSection tbody tr:hover { background: #fff8fb; }
+#ordersSection td, #ordersSection th { white-space: nowrap; }
+.status-select {
+  background: #fff8fb;
+  color: var(--admin-berry);
+  border: 1px solid var(--admin-line);
+  border-radius: 12px;
+}
+:focus-visible { outline: 3px solid #b82973; outline-offset: 3px; }
+@media (min-width: 1000px) {
+  body { display: grid; grid-template-columns: 245px minmax(0, 1fr); align-items: start; align-content: start; }
+  body > .topbar-gradient { grid-column: 1 / -1; }
+  .admin-sidebar { position: sticky; top: 1rem; margin: 1.7rem 1.5rem 0 0; }
+  .admin-sidebar nav { flex-direction: column; }
+  body > main { width: 100%; margin: 0 !important; padding: 1.7rem 1.5rem !important; }
+}
+@media (max-width: 999px) {
+  body > main { padding: 1rem !important; }
+  .admin-sidebar nav { gap: .3rem; }
+}
+@media (max-width: 640px) {
+  body > .topbar-gradient { padding: .7rem; }
+  .admin-sidebar { margin: .8rem; }
+  .admin-sidebar nav a { padding: .45rem .7rem; font-size: .8rem; }
+  body > main { padding: .8rem !important; }
+  body > main > .flex { flex-wrap: wrap; gap: .75rem; padding: .9rem; }
+  #overview { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; }
+  #overview > div { padding: .8rem; }
+  #ordersSection td, #ordersSection th { padding: .7rem !important; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar nav a, #refreshBtn, #logoutBtn, #overview > div { transition: none; }
+}
