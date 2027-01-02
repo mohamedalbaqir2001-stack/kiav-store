@@ -295,6 +295,7 @@
         select.dataset.id = String(o.id ?? '');
         [
           ['pending', 'قيد الانتظار'],
+          ['shipping', 'قيد التوصيل'],
           ['completed', 'مكتملة'],
           ['cancelled', 'ملغاة']
         ].forEach(([val, label]) => {
@@ -306,6 +307,11 @@
         });
         statusTd.appendChild(select);
         tr.appendChild(statusTd);
+        const activePill = document.querySelector('#orderStatusPills .admin-pill.is-active');
+        const activeStatus = activePill ? activePill.dataset.status : 'all';
+        if (activeStatus !== 'all' && (o.status || 'pending') !== activeStatus) {
+          tr.style.display = 'none';
+        }
         body.appendChild(tr);
       });
     }

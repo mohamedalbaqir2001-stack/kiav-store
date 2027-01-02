@@ -304,11 +304,22 @@ window.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
+    sel.addEventListener('change', syncUI);
+
     btn.addEventListener('click', e => {
       e.stopPropagation();
       const wasHidden = menu.hidden;
       document.querySelectorAll('.kiav-select-menu').forEach(m => { m.hidden = true; });
-      menu.hidden = !wasHidden;
+      if (wasHidden) {
+        const rect = btn.getBoundingClientRect();
+        menu.style.position = 'fixed';
+        menu.style.top = `${rect.bottom + 6}px`;
+        menu.style.left = `${rect.left}px`;
+        menu.style.right = 'auto';
+        menu.style.minWidth = `${Math.max(rect.width, 140)}px`;
+        menu.style.zIndex = '9995';
+        menu.hidden = false;
+      }
     });
 
     wrap.append(btn, menu);

@@ -444,3 +444,6 @@ body.admin-dark .kiav-select-opt {
 body.admin-dark .kiav-select-opt:hover {
   background: rgba(255, 111, 176, 0.18) !important;
 }
+[hidden] {
+  display: none !important;
+}
